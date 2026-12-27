@@ -1,0 +1,51 @@
+name: Pacote do Windows
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Compilar e testar
+        shell: pwsh
+        run: ./packaging/build.ps1
+      - name: Verificar instalação e remoção no Windows
+        shell: pwsh
+        run: |
+          $msi = (Get-Item artifacts/v*/GalantMusic-Setup.msi).FullName
+          $app = "$env:LOCALAPPDATA\Galant Music\GalantMusic.exe"
+          $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Galant Music.lnk'
+          function Invoke-Installer([string] $operation) {
+            $proc = Start-Process msiexec.exe -ArgumentList "$operation ""$msi"" /qn /norestart" -PassThru -Wait -WindowStyle Hidden
+            if ($proc.ExitCode) { throw "Falha em $operation, código $($proc.ExitCode)" }
+          }
+          Invoke-Installer /i
+          if (!(Test-Path $shortcut)) { throw 'Atalho ausente no menu Iniciar.' }
+          $test = Start-Process -FilePath $app -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
+          if ($test.ExitCode) { throw 'Falha ao iniciar o app instalado.' }
+          Invoke-Installer /x
+          if ((Test-Path $app) -or (Test-Path $shortcut)) { throw 'Desinstalação incompleta.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalantMusic-Windows-x64
+          path: |
+            artifacts/v*/GalantMusic-Setup.msi
+            artifacts/v*/GalantMusic.exe
+            artifacts/v*/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7

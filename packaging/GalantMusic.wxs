@@ -1,0 +1,29 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Galant Music" Manufacturer="Galant Music" Version="$(var.Version)"
+         UpgradeCode="0E786335-47EB-48DE-B8FB-B869CA4A77B6"
+         Language="1046" Codepage="1252" Scope="perUser" Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais nova do Galant Music já está instalada." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="none" />
+    <Icon Id="GalantMusic.ico" SourceFile="MusicRemote\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="GalantMusic.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/arthurgalanti/galant-music" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="Galant Music">
+        <Component Id="GalantMusic" Guid="48025C8B-E3D1-428A-B69D-FF81C0B92CF7">
+          <RegistryValue Root="HKCU" Key="Software\Galant Music" Name="InstallDir"
+                         Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+          <File Id="AppExe" Name="GalantMusic.exe" Source="$(var.Exe)">
+            <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Galant Music" WorkingDirectory="INSTALLFOLDER" />
+            <Shortcut Id="Desktop" Directory="DesktopFolder" Name="Galant Music" WorkingDirectory="INSTALLFOLDER" />
+          </File>
+          <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+    <Feature Id="Main" Title="Galant Music">
+      <ComponentRef Id="GalantMusic" />
+    </Feature>
+  </Package>
+</Wix>

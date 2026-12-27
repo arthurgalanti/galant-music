@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Galant Remote · Galant Music",
+  "version": "2.2.0",
+  "icons": {"128":"galant.png"},
+  "description": "Conecta a aba do YouTube Music ao Galant Music deste computador.",
+  "minimum_chrome_version": "116",
+  "permissions": ["alarms", "scripting"],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsDDoivzCG1/GvCl7NArroJdOmimNenueeeLOLEM/t7KViQhqjoAVKXD+mbdXxGJOQGy61R26Ae6OzT7e9kXkwlFeCrn7J6LtXv1FfM/gw49I0oHEcwzem04ZWCCnAFtJ8yGHQDC3igSTs81SFffzxr+Ipmi/y/QEMmsgD13SKEcTMeNVC1czmq1DnIB5G9Bw1kHy5U81u5qGKpiXLqKJbLVzhW06G0yL3OwjXnC7fY2nbo0oKK2y+kJXa93HkgIkmuzjZx8SbXFsceVPK6oWLcsECf8Z+QvjryZ0c3TIjyiW0sy2lE4WLlWkmUJn4S8sRYKVTmgwyf6yCdq0p0mqIQIDAQAB",
+  "host_permissions": ["https://music.youtube.com/*", "http://127.0.0.1/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title":"Abrir YouTube Music"},
+  "content_scripts": [{
+    "matches":["https://music.youtube.com/*"],
+    "js":["feed.js","player.js"]
+  }]
+}
