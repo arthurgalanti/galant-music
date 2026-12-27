@@ -12,7 +12,8 @@ try {
     try {
         npm ci --no-audit --no-fund
         npm run build
-        if (!$env:CHROMIUM_PATH) { npx --no-install playwright install chromium }
+        if (!$env:CHROMIUM_PATH) { npx --no-install playwright install chromium webkit }
+        else { npx --no-install playwright install webkit }
     } finally { Pop-Location }
     dotnet test MusicRemote.slnx -c Release
     $out = New-Item -ItemType Directory -Force -Path "artifacts/v$version"

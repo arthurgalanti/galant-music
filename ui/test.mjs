@@ -1,4 +1,5 @@
 import {chromium} from "playwright";
+import {testIPhone} from "./test-iphone.mjs";
 import {PNG} from "pngjs";
 import jsQR from "jsqr";
 import fs from "node:fs";
@@ -168,6 +169,7 @@ try{
   await secure.waitForFunction(()=>window.mockMic?.getTracks()[0].readyState==="ended");
   await secure.mouse.up();
   await secure.close();
+  await testIPhone(qr.data,voiceQr.data,cert);
   await pc.close();
   await phone.getByText("Conecte o computador").waitFor();
   if(process.env.TEST_LIVE_SEARCH==="1"){

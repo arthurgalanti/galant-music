@@ -1,11 +1,12 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Mic,X,ShieldCheck} from "lucide-react";
+import IPhoneSetup,{isAppleMobile} from "./IPhoneSetup.jsx";
 
 export default function Talk({access,live,toast}){
   const [phase,set]=useState("idle"),[guide,show]=useState(false);
   const [hasApk,setHasApk]=useState(false);
   useEffect(()=>{
-    if(!guide)return;
+    if(!guide||isAppleMobile)return;
     const controller=new AbortController();
     fetch("/android",{signal:controller.signal})
       .then(res=>res.json()).then(data=>setHasApk(data.available===true)).catch(()=>{});
@@ -87,6 +88,7 @@ export default function Talk({access,live,toast}){
     {guide&&<div className="shade" onClick={()=>show(false)}>
       <article className="guide" role="dialog" aria-label="Configurar microfone" onClick={e=>e.stopPropagation()}>
         <button aria-label="Fechar" onClick={()=>show(false)}><X/></button>
+        {isAppleMobile?<IPhoneSetup access={access} live={live}/>:<>
         <ShieldCheck size={34}/><h2>Fale pelo PC</h2>
         {hasApk?<><p>Use o app Galant Remote para Android sem instalar um certificado no celular.</p>
         <ol>
@@ -104,6 +106,7 @@ export default function Talk({access,live,toast}){
             <li>Leia o <b>QR com microfone</b> e segure <b>Falar</b>. Permita o microfone e solte para parar.</li>
           </ol>
           <small>Não ignore avisos de segurança. Se já tem o app Android configurado para este PC, abra o app para falar sem instalar o certificado.</small>
+        </>}
         </>}
       </article>
     </div>}

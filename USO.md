@@ -9,6 +9,21 @@
 
 ## Falar pelo computador
 
+### iPhone e iPad no Safari
+
+Desde a versão 2.3.0, toque em **Falar** no controle normal. Se o Safari já reconhecer o certificado do PC, toque em **Abrir com microfone**. Caso contrário, o controle mostra a configuração inicial.
+
+> A confiança no certificado vale para todo o aparelho. Use apenas um PC e uma rede de confiança.
+
+1. No Safari, toque em **Baixar certificado**. O PC fornece apenas o certificado público. Se o iPhone perguntar sobre o download do perfil, confira a origem antes de permitir.
+2. Abra **Ajustes → Perfil Baixado**. Confira se há apenas o certificado **Galant Remote local** com o endereço do PC. Nos detalhes do certificado, compare todos os dígitos do SHA-256 com os que aparecem no painel do Windows. Se não puder confirmar ou houver diferença, não instale. Se coincidir, toque em **Instalar**.
+3. Em **Ajustes → Geral → Sobre → Certificados Confiáveis**, ative a confiança apenas para aquele certificado.
+4. Volte ao Safari. O controle verifica a conexão de novo. Toque em **Abrir com microfone** e salve a página nos Favoritos. Mantenha **Falar** pressionado para transmitir. Se o Safari pedir permissão, autorize e pressione de novo. Solte para parar.
+
+Você pode usar **Já configurei · verificar** para repetir a verificação. Se o Safari mostrar um aviso, não prossiga. Confira a rede e o endereço do PC. A mudança de IP ou a renovação do certificado exige nova configuração. Remova o perfil antigo quando deixar de usá-lo. A página HTTP continua controlando a música sem instalar nenhum certificado.
+
+Consulte os guias da Apple sobre [instalação de perfis](https://support.apple.com/pt-br/102400) e [confiança em certificados](https://support.apple.com/pt-br/102390).
+
 ### Android sem instalar certificado no sistema (opção avançada)
 
 O instalador do Windows não contém um APK personalizado. Consulte as [instruções de desenvolvimento](DESENVOLVIMENTO.md) para gerar um para o seu PC.

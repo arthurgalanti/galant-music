@@ -4,9 +4,9 @@
 
 Use o celular como controle remoto do YouTube Music. A música toca no computador. Pelo celular, você pode buscar faixas, ajustar o volume do player, avançar, pausar e gerenciar a fila.
 
-**[Baixar o instalador para Windows x64](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic-Setup.msi)** · [Versão portátil](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic.exe) · [Todas as versões](https://github.com/arthurgalanti/galant-music/releases)
+**[Baixar 2.3.0 para teste no Windows x64](https://github.com/arthurgalanti/galant-music/releases/download/v2.3.0/GalantMusic-Setup.msi)** · [Versão portátil](https://github.com/arthurgalanti/galant-music/releases/download/v2.3.0/GalantMusic.exe) · [Todas as versões](https://github.com/arthurgalanti/galant-music/releases)
 
-O download é público. O pacote inclui o .NET, a interface do celular e os arquivos da extensão. Você não precisa de SDKs, Node.js, Git, conta no GitHub ou hospedagem.
+A versão 2.3.0 é um pré-lançamento. O download é público. O pacote inclui o .NET, a interface do celular e os arquivos da extensão. Você não precisa de SDKs, Node.js, Git, conta no GitHub ou hospedagem.
 
 ## Antes de começar
 
@@ -16,20 +16,20 @@ O download é público. O pacote inclui o .NET, a interface do celular e os arqu
 
 ## 1. Instale no computador
 
-Baixe **[GalantMusic-Setup.msi](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic-Setup.msi)**, abra o arquivo e aguarde a instalação. Procure **Galant Music** no menu Iniciar ou abra o atalho na área de trabalho.
+Baixe **[GalantMusic-Setup.msi](https://github.com/arthurgalanti/galant-music/releases/download/v2.3.0/GalantMusic-Setup.msi)**, abra o arquivo e aguarde a instalação. Procure **Galant Music** no menu Iniciar ou abra o atalho na área de trabalho.
 
 Se preferir a versão portátil, salve **GalantMusic.exe** em uma pasta permanente e abra com dois cliques. Escolha apenas uma versão. Os arquivos **Source code** da página de versões são para desenvolvimento.
 
 <details>
 <summary>Como conferir o arquivo baixado</summary>
 
-Os arquivos ainda não possuem assinatura digital de editor. Baixe pela página oficial de [versões](https://github.com/arthurgalanti/galant-music/releases/latest). Para conferir a integridade, abra o PowerShell na pasta do download e execute o comando correspondente ao arquivo escolhido.
+Os arquivos ainda não possuem assinatura digital de editor. Baixe pela página oficial de [versões](https://github.com/arthurgalanti/galant-music/releases/tag/v2.3.0). Para conferir a integridade, abra o PowerShell na pasta do download e execute o comando correspondente ao arquivo escolhido.
 
 ```powershell
 Get-FileHash .\GalantMusic-Setup.msi -Algorithm SHA256
 ```
 
-Para o portátil, substitua o nome por `GalantMusic.exe`. Compare o resultado com a linha do mesmo arquivo em [SHA256SUMS.txt](https://github.com/arthurgalanti/galant-music/releases/latest/download/SHA256SUMS.txt) da mesma versão. Se houver diferença, não execute o arquivo.
+Para o portátil, substitua o nome por `GalantMusic.exe`. Compare o resultado com a linha do mesmo arquivo em [SHA256SUMS.txt](https://github.com/arthurgalanti/galant-music/releases/download/v2.3.0/SHA256SUMS.txt) da mesma versão. Se houver diferença, não execute o arquivo.
 
 </details>
 
@@ -50,7 +50,7 @@ Faça esta etapa uma vez no perfil que você usa para ouvir música.
 2. Abra o link no navegador do celular. O título da faixa deve aparecer no controle.
 3. Toque em **Pausar** e depois em **Tocar**. Confira o som no PC e salve a página nos favoritos.
 
-O controle de músicas dispensa instalação e certificado no celular. Para usar **Falar** e ouvir sua voz no PC, consulte o [guia do microfone](USO.md#falar-pelo-computador). A opção de APK para Android é específica de cada computador e não acompanha o instalador.
+O controle de músicas dispensa instalação e certificado no celular. Para ouvir sua voz no PC, toque em **Falar**. No [iPhone e iPad](USO.md#iphone-e-ipad-no-safari), a versão 2.3.0 orienta a configuração pelo Safari e reaproveita o pareamento. O [APK opcional para Android](USO.md#falar-pelo-computador) é específico de cada computador e não acompanha o instalador.
 
 > Use uma rede de confiança. O QR normal usa HTTP local e contém uma chave de acesso. Não compartilhe fotos do QR. Se ele for exposto, clique em **Trocar chave** e leia o novo QR nos aparelhos permitidos.
 

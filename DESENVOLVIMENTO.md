@@ -1,6 +1,6 @@
 # Desenvolvimento
 
-Para usar o programa, baixe [uma versão pronta](https://github.com/arthurgalanti/galant-music/releases/latest). As ferramentas abaixo servem apenas para modificar o código.
+Para usar o programa, baixe [uma versão pronta](https://github.com/arthurgalanti/galant-music/releases/tag/v2.3.0). As ferramentas abaixo servem apenas para modificar o código.
 
 ## Credenciais e configuração
 
@@ -22,7 +22,7 @@ Em Windows x64 com PowerShell 7.4+, .NET SDK 10 ou compatível e Node.js 22.12+ 
 ./packaging/build.ps1
 ```
 
-O script restaura o WiX do manifesto local, instala as dependências da interface e o Chromium de testes, executa o xUnit e cria os arquivos em `artifacts/v<versão>`. Para usar uma cópia já instalada do Chromium do Playwright, informe o caminho completo em `CHROMIUM_PATH`. O comando `--self-test` do executável verifica os recursos incorporados, sem abrir a janela, alterar o pareamento ou iniciar o servidor.
+O script restaura o WiX do manifesto local, instala as dependências da interface e os navegadores de teste Chromium e WebKit, executa o xUnit e cria os arquivos em `artifacts/v<versão>`. Para usar uma cópia já instalada do Chromium do Playwright, informe o caminho completo em `CHROMIUM_PATH`. O comando `--self-test` do executável verifica os recursos incorporados, sem abrir a janela, alterar o pareamento ou iniciar o servidor.
 
 ## Testes durante o desenvolvimento
 
@@ -30,12 +30,12 @@ O script restaura o WiX do manifesto local, instala as dependências da interfac
 Set-Location ui
 npm ci
 npm run build
-npx playwright install chromium
+npx playwright install chromium webkit
 Set-Location ..
 dotnet test MusicRemote.slnx -c Release
 ```
 
-Use `dotnet test MusicRemote.slnx --filter "Category!=Browser"` para rodar apenas os testes unitários após gerar a interface. A suíte de navegador usa um player simulado, lê o QR de uma janela de teste e envia silêncio para uma saída simulada. Ela usa as portas de loopback 17532 e 17534. Para testar também a pesquisa externa sem tocar mídia, defina `$env:TEST_LIVE_SEARCH='1'`.
+Use `dotnet test MusicRemote.slnx --filter "Category!=Browser"` para rodar apenas os testes unitários após gerar a interface. O teste do iPhone simula a mudança de confiança do certificado, o acesso por HTTPS e o pareamento no WebKit. O envio de áudio usa o Chromium com microfone simulado. O teste não instala certificados no dispositivo. A suíte de navegador usa um player simulado, lê o QR de uma janela de teste e envia silêncio para uma saída simulada. Ela usa as portas de loopback 17532 e 17534. Para testar também a pesquisa externa sem tocar mídia, defina `$env:TEST_LIVE_SEARCH='1'`.
 
 ## Android personalizado (opcional)
 

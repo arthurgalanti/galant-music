@@ -101,6 +101,8 @@ public static class Program
         builder.Services.AddSingleton<Bridge>();
         builder.Services.AddSignalR(config=>config.MaximumReceiveMessageSize=4096);
         var app = builder.Build();
+        // Permit a single public image to check TLS before transferring the paired session.
+        var tlsProbe=tls==null?"":$" https://{lan.Ip}:{lan.ListenPort+2}/galant.png";
         app.UseWebSockets();
         app.Use(async (ctx,next)=>{
             var req = ctx.Request;
@@ -116,7 +118,7 @@ public static class Program
             h["Referrer-Policy"]="no-referrer";
             h["X-Content-Type-Options"]="nosniff";
             var transport=req.IsHttps?"wss":"ws";
-            h["Content-Security-Policy"]=$"default-src 'self'; connect-src 'self' {transport}://{host}; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.ytimg.com https://*.googleusercontent.com https://*.ggpht.com";
+            h["Content-Security-Policy"]=$"default-src 'self'; connect-src 'self' {transport}://{host}; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.ytimg.com https://*.googleusercontent.com https://*.ggpht.com{(req.IsHttps?"":tlsProbe)}";
             h["Permissions-Policy"]="microphone=(self), camera=()";
             await next();
         });
@@ -133,7 +135,12 @@ public static class Program
             return File.Exists(apk)?Results.File(apk,"application/vnd.android.package-archive","Galant-Remote.apk"):Results.NotFound();
         });
         app.MapMethods("/talk",["GET","CONNECT"],(HttpContext c,Talk t)=>t.Run(c));
-        if(tls!=null)app.MapGet("/galant.crt",()=>Results.File(tls.Root,"application/x-x509-ca-cert","Galant-Remote.crt"));
+        if(tls!=null)
+        {
+            app.MapGet("/galant.crt",()=>Results.File(tls.Root,"application/x-x509-ca-cert","Galant-Remote.crt"));
+            // Let Safari handle the public DER certificate directly, without a download attachment.
+            app.MapGet("/Galant-Music.cer",()=>Results.Bytes(tls.Root,"application/x-x509-ca-cert"));
+        }
         app.MapHub<RemoteHub>("/remote",o=>o.Transports=HttpTransportType.WebSockets);
         foreach (var (url,type) in Pages)
         {

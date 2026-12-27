@@ -63,12 +63,24 @@ nav>button[data-active=true]{color:white}
 .talking{display:flex;gap:9px;background:#c91430;color:#fff;pointer-events:none}
 .shade{position:fixed;inset:auto 0 0;height:100dvh;background:#000b;display:flex;align-items:flex-end;z-index:8}
 .guide{background:#202022;width:100%;padding:24px 22px calc(26px + var(--safe));border-radius:24px 24px 0 0;font-size:14px;max-height:96dvh;overflow:auto}
-.guide button{float:right}
+.guide>button{float:right}
 .guide>svg{color:var(--red);margin-bottom:12px}
 .guide ol{list-style:decimal;margin:16px 0 18px 20px;line-height:1.45}
 .guide li{margin-bottom:12px}
 .guide a{display:block;background:white;color:#111;font-weight:650;padding:12px;border-radius:30px;text-align:center}
 .guide small{font-size:12px;margin-top:12px}
+.ios-setup{line-height:1.42}
+.ios-setup .eyebrow{display:flex;align-items:center;gap:7px;min-height:42px;color:#ff667a;font-size:12px;font-weight:700;letter-spacing:.1em}
+.ios-setup h2{margin:8px 0}
+.ios-setup ol{list-style:none;counter-reset:step;margin:20px 0}
+.ios-setup li{position:relative;padding-left:36px;counter-increment:step;margin:0 0 16px}
+.ios-setup li::before{content:counter(step);display:grid;place-items:center;position:absolute;left:0;top:-1px;width:25px;height:25px;background:#39393c;border-radius:50%;font-weight:700;font-size:13px}
+.ios-setup li p{font-size:13px;color:#cccbd0}
+.ios-setup a,.ios-setup button{width:100%;min-height:46px;border-radius:14px;font-weight:700;margin-top:14px;text-align:center}
+.ios-setup a,.ios-setup .open-voice{background:#c81432;color:white}
+.ios-setup .check-voice{background:#38383c}
+.ios-setup .warning{color:#ffce9c}
+.ios-setup .confirmed{color:#85e7b2}
 .screen.player{background:linear-gradient(160deg,#481b24,#131014 55%,#09090a);padding-bottom:calc(80px + var(--safe))}
 .player header{margin-left:-9px}
 .device{justify-content:center;gap:8px;font-size:13px;font-weight:600}

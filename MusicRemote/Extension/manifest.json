@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Galant Remote · Galant Music",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "icons": {"128":"galant.png"},
   "description": "Conecta a aba do YouTube Music ao Galant Music deste computador.",
   "minimum_chrome_version": "116",
