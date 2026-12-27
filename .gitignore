@@ -25,3 +25,16 @@ TestResults/
 *.exe
 *.msi
 *.wixpdb
+*.keystore
+*.p8
+*.cer
+*.der
+*.csr
+*.idsig
+*.pubxml.user
+*.local.json
+*.log
+/MusicRemote/appsettings.Development.json
+local.properties
+secrets.json
+rede.txt

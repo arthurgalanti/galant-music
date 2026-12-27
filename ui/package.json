@@ -1,6 +1,7 @@
 {
   "name": "ui",
   "version": "1.0.0",
+  "license": "LicenseRef-MITNC-1.0",
   "description": "",
   "scripts": {
     "test": "node test.mjs",

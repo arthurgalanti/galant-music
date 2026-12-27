@@ -2,11 +2,17 @@
 
 Para usar o programa, baixe [uma versão pronta](https://github.com/arthurgalanti/galant-music/releases/latest). As ferramentas abaixo servem apenas para modificar o código.
 
+## Credenciais e configuração
+
+Nenhuma chave de API, senha Google ou variável secreta é necessária para usar o programa. A extensão atua na aba do YouTube Music que o usuário abriu. O campo `key` do [manifesto](MusicRemote/Extension/manifest.json) contém a [chave pública da extensão](https://developer.chrome.com/docs/extensions/reference/manifest/key). Ela mantém o identificador que o servidor reconhece. Não substitua esse valor pela chave de pareamento do celular.
+
+O Galant Music gera as credenciais de cada instalação no computador. Não publique a pasta local de dados, arquivos de configuração pessoal, códigos de pareamento, relatórios de testes ou capturas com QR. Para o APK opcional, `GALANT_STORE_PASS` existe durante a assinatura local e não precisa ser definida no repositório.
+
 ## Gerar o pacote pelo GitHub
 
 Na aba **Actions**, escolha **Pacote do Windows**, clique em **Run workflow** e selecione a branch. O job compila a interface, executa os testes e gera o MSI e o executável. No Windows temporário do GitHub, instala o MSI, verifica o atalho e os recursos do programa e desinstala. Baixe o artefato **GalantMusic-Windows-x64** ao terminar. Esse fluxo é manual e não publica uma release por conta própria.
 
-Para uma nova versão, atualize os números em `MusicRemote/MusicRemote.csproj` e `MusicRemote/Extension/manifest.json`. Use a tag correspondente ao commit testado, por exemplo `v2.2.0`. Anexe somente `GalantMusic-Setup.msi`, `GalantMusic.exe` e `SHA256SUMS.txt` à release.
+Para uma nova versão, atualize os números em `MusicRemote/MusicRemote.csproj` e `MusicRemote/Extension/manifest.json`. Use a tag correspondente ao commit testado, por exemplo `v2.2.0`. Anexe `GalantMusic-Setup.msi`, `GalantMusic.exe`, `SHA256SUMS.txt` e uma cópia de [LICENSE](LICENSE) à release. Preserve os avisos de licença das dependências.
 
 ## Gerar localmente
 

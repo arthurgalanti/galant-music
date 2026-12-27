@@ -2,42 +2,79 @@
 
 # Galant Music
 
-Controle o YouTube Music do computador pelo celular na mesma rede Wi-Fi. O som sai no PC. Busque músicas, ajuste o volume, pule faixas e gerencie a fila pelo navegador do celular.
+Use o celular como controle remoto do YouTube Music. A música toca no computador. Pelo celular, você pode buscar faixas, ajustar o volume do player, avançar, pausar e gerenciar a fila.
 
-**[Baixar o Galant Music para Windows x64](https://github.com/arthurgalanti/galant-music/releases/latest)**
+**[Baixar o instalador para Windows x64](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic-Setup.msi)** · [Versão portátil](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic.exe) · [Todas as versões](https://github.com/arthurgalanti/galant-music/releases)
 
-Entre no GitHub com uma conta que tenha acesso ao repositório. Em **Assets**, baixe apenas um arquivo.
+O download é público. O pacote inclui o .NET, a interface do celular e os arquivos da extensão. Você não precisa de SDKs, Node.js, Git, conta no GitHub ou hospedagem.
 
-| Arquivo | Quando escolher |
+## Antes de começar
+
+- **Computador** com Windows 10 ou 11 x64 e Chrome ou Edge atualizado.
+- **Celular** com câmera e navegador, conectado ao Wi-Fi da mesma rede do PC. O PC também pode estar ligado por cabo ao mesmo roteador.
+- **Internet** para o YouTube Music. O controle funciona na rede local, sem encaminhar portas no roteador.
+
+## 1. Instale no computador
+
+Baixe **[GalantMusic-Setup.msi](https://github.com/arthurgalanti/galant-music/releases/latest/download/GalantMusic-Setup.msi)**, abra o arquivo e aguarde a instalação. Procure **Galant Music** no menu Iniciar ou abra o atalho na área de trabalho.
+
+Se preferir a versão portátil, salve **GalantMusic.exe** em uma pasta permanente e abra com dois cliques. Escolha apenas uma versão. Os arquivos **Source code** da página de versões são para desenvolvimento.
+
+<details>
+<summary>Como conferir o arquivo baixado</summary>
+
+Os arquivos ainda não possuem assinatura digital de editor. Baixe pela página oficial de [versões](https://github.com/arthurgalanti/galant-music/releases/latest). Para conferir a integridade, abra o PowerShell na pasta do download e execute o comando correspondente ao arquivo escolhido.
+
+```powershell
+Get-FileHash .\GalantMusic-Setup.msi -Algorithm SHA256
+```
+
+Para o portátil, substitua o nome por `GalantMusic.exe`. Compare o resultado com a linha do mesmo arquivo em [SHA256SUMS.txt](https://github.com/arthurgalanti/galant-music/releases/latest/download/SHA256SUMS.txt) da mesma versão. Se houver diferença, não execute o arquivo.
+
+</details>
+
+## 2. Conecte o Chrome ou o Edge
+
+Faça esta etapa uma vez no perfil que você usa para ouvir música.
+
+1. No painel do Galant Music, clique em **Copiar caminho da extensão**.
+2. No navegador, digite `chrome://extensions` para Chrome ou `edge://extensions` para Edge na barra de endereços e pressione **Enter**.
+3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**. O nome do botão pode variar conforme o navegador.
+4. Na janela de seleção de pasta, pressione **Ctrl + L**, cole o caminho com **Ctrl + V**, pressione **Enter** e confirme em **Selecionar pasta**. Se precisar, o caminho é `%LOCALAPPDATA%\MusicRemote\Extensao`.
+5. Nesse navegador, abra o [YouTube Music](https://music.youtube.com/) e toque uma faixa. Se a aba já estava aberta, atualize-a com **F5**.
+6. Confira se o painel mostra **YouTube Music conectado**.
+
+## 3. Conecte o celular e teste
+
+1. Abra a câmera do celular e leia o **QR normal** exibido no computador que vai tocar a música.
+2. Abra o link no navegador do celular. O título da faixa deve aparecer no controle.
+3. Toque em **Pausar** e depois em **Tocar**. Confira o som no PC e salve a página nos favoritos.
+
+O controle de músicas dispensa instalação e certificado no celular. Para usar **Falar** e ouvir sua voz no PC, consulte o [guia do microfone](USO.md#falar-pelo-computador). A opção de APK para Android é específica de cada computador e não acompanha o instalador.
+
+> Use uma rede de confiança. O QR normal usa HTTP local e contém uma chave de acesso. Não compartilhe fotos do QR. Se ele for exposto, clique em **Trocar chave** e leia o novo QR nos aparelhos permitidos.
+
+## Se algo não funcionar
+
+| O que aconteceu | Como resolver |
 | --- | --- |
-| **GalantMusic-Setup.msi** | Recomendado. Instala para seu usuário e cria atalhos no menu Iniciar e na área de trabalho. |
-| **GalantMusic.exe** | Versão portátil. Salve em uma pasta permanente e abra com dois cliques. |
+| Aparece **Sem acesso** no celular | Leia o QR completo. Digitar apenas o endereço IP deixa de fora a chave. |
+| Aparece **Aguardando extensão** | Verifique se a extensão está ativa no mesmo navegador e perfil da aba de música. Atualize a aba. |
+| O celular não abre a página | Confira se está no Wi-Fi principal, fora da rede de convidados. Se o firewall bloquear a conexão, revise **Autorizar rede** no painel. Essa ação pede permissão de administrador. |
+| Aparece a rede errada ou o IP mudou | Clique com o botão direito no ícone GM perto do relógio, selecione a rede, escolha **Sair**, abra o app e leia o novo QR. |
+| O volume mudou só na música | O controle ajusta o volume do player do YouTube Music. O volume geral do Windows é independente. |
 
-O pacote inclui o .NET, a interface do celular e a extensão. Você só precisa do Windows 10 ou 11 de 64 bits (x64) e do Chrome ou Edge atualizado no PC. Dispensa SDKs, Node.js, Git, hospedagem e alterações no roteador. Os arquivos não têm assinatura digital de editor. Baixe da versão oficial deste repositório.
+## Uso diário, atualização e remoção
 
-## Primeira conexão
+Fechar pelo X mantém o app perto do relógio. Clique no ícone GM para reabrir. Para iniciar automaticamente, marque **Iniciar com o Windows**.
 
-1. Execute o instalador e abra **Galant Music** pelo menu Iniciar. Se escolheu a versão portátil, abra o próprio executável.
-2. Clique em **Copiar caminho da extensão**. No Chrome, digite `chrome://extensions` na barra de endereço. No Edge, digite `edge://extensions`.
-3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**. Cole o caminho copiado no seletor de pasta e confirme. Isso é feito uma vez por perfil de navegador.
-4. Nesse mesmo navegador, abra ou atualize o [YouTube Music](https://music.youtube.com/) e toque uma música. Aguarde **YouTube Music conectado** no painel.
-5. Conecte o celular ao mesmo Wi-Fi e leia o QR do painel com a câmera. O PC pode estar no cabo do mesmo roteador. Salve a página nos favoritos para usar de novo.
+Para atualizar, clique com o botão direito no ícone GM, escolha **Sair** e instale a versão nova. Recarregue a extensão e atualize a aba de música.
 
-Não é preciso instalar nada no celular para controlar músicas. O **microfone** é opcional e exige configuração adicional. Consulte o [guia de uso, voz e privacidade](USO.md).
+Para remover, desmarque **Iniciar com o Windows**, saia do app e desinstale-o em **Aplicativos instalados**. Se usa a versão portátil, apague o executável. Remova também a extensão no navegador. Os dados locais permanecem em `%LOCALAPPDATA%\MusicRemote`. Consulte o [guia de rede e privacidade](USO.md#rede-e-privacidade) para desfazer a regra opcional do firewall.
 
-## Se não conectar
+## Documentação e licença
 
-- **Sem acesso** — leia o QR completo no PC. Digitar somente o IP não pareia o celular.
-- **Aguardando extensão** — confira se a extensão está ativa e atualize a aba de música.
-- **A página não abre** — evite Wi-Fi de convidados. Confira a rede selecionada no ícone GM perto do relógio. Se o firewall bloquear, revise a opção **Autorizar rede** no painel. Ela solicita elevação no Windows.
-- **O endereço mudou** — saia pelo ícone GM, abra o app e leia o novo QR.
+- [Recursos, microfone e privacidade](USO.md)
+- [Compilação, testes e configuração para desenvolvedores](DESENVOLVIMENTO.md)
 
-Use em rede de confiança. O QR normal usa HTTP local e contém uma chave de acesso. Não compartilhe fotos dele. **Trocar chave** desconecta os celulares.
-
-## Atualização e remoção
-
-Para encerrar, clique com o botão direito no ícone GM perto do relógio e escolha **Sair**. O X apenas oculta o painel. Encerre antes de instalar uma nova versão. Recarregue a extensão e atualize a aba do YouTube Music após atualizar.
-
-Para remover, desmarque **Iniciar com o Windows**, saia do app, desinstale em **Aplicativos instalados** e remova a extensão no navegador. A versão portátil pode ser removida apagando o executável. O Windows mantém seus dados em `%LOCALAPPDATA%\MusicRemote` para uma reinstalação. O [guia](USO.md) explica como desfazer a regra opcional do firewall.
-
-Para alterar o código ou gerar um pacote, consulte [Desenvolvimento](DESENVOLVIMENTO.md).
+O código e a documentação originais do Galant Music usam a licença **[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)**, identificada por `LicenseRef-MITNC-1.0`. É uma licença de código disponível com exclusões específicas para a Anthropic e as partes definidas na seção 2. Dependências de terceiros mantêm suas próprias licenças. [Modelo original da licença](https://github.com/the-shop/mitnc/tree/v1.0).
